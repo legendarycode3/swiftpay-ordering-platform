@@ -1,3 +1,7 @@
+
+
+//1.1  
+/** SAVING THE DATA's INSIDE OUR JAVASCRIPT  (for amazon-homepage.html)  . it is what we call */
 const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",

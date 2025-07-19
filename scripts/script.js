@@ -1,9 +1,19 @@
+/** MAIN IDEA OF JAVASCRIPT (NUMBERING THEM ALL FROM 1  TO  3) 
+ *  1.    SAVE THE DATA.
+ *  2.    GENERATE THE HTML USING JAVASCRIPT (AFTER “SAVING” ,WE USE THE DATA TO GENERATE OUR HTML) , INSTEAD OF WRITING THE HTML.
+ * 3. `   MAKE IT INTERACTIVE  (WE MAKE THE WEBSITE INTERACTIVE).
+*/
+
+
+
+
+
 //1.  
 /** SAVING THE DATA's INSIDE OUR JAVASCRIPT  (for amazon-homepage.html)  . it is what we call */
 // [{}] -> "array and object" declaration used 
 
 
-//3.1 INSTED OF USING THIS const products= [{}]; (array) -> We then used the data folder "product.js"
+// 2.3 INSTED OF USING THIS const products= [{}]; (array) -> We then used the data folder "product.js"
 
 // const products = [
 //     {
@@ -59,7 +69,7 @@
 
 
 
-  //3.   COMBINING ALL THE STRING TOGETHER, AND PUT IT ON THE WEBPAGE
+  // 2.1   COMBINING ALL THE STRING TOGETHER, AND PUT IT ON THE WEBPAGE
   let productHTML = '';
 
 
@@ -113,13 +123,13 @@ products.forEach((product) => {
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">
+          <button class="add-to-cart-button button-primary js-add-to-cart" data-product-id="${product.id}">
             Add to Cart
           </button>
         </div>
     `;
 });
-
+// data-product-name="${product.name}"
 
 // console.log(productHTML);
 
@@ -129,5 +139,55 @@ products.forEach((product) => {
 // product.priceCents * 100 - to display this in dollar , use * 100  (just to change/convert  the cent into dollar)
 
 
-//3. MAKING IT INTERATIVE (WE MAKE THE WEBSITE INTERACTIVE):-  PUT IT ON THE WEB PAGE (TAKE THE HTML , PUT IT ON THE WEB PAGE) , and we will do that using the “DOM”
+//2.2. MAKING IT INTERATIVE (WE MAKE THE WEBSITE INTERACTIVE):-  PUT IT ON THE WEB PAGE (TAKE THE HTML , PUT IT ON THE WEB PAGE) , and we will do that using the “DOM”
 document.querySelector('.js-products-grid').innerHTML = productHTML;
+
+
+
+
+
+
+
+
+// 3
+document.querySelectorAll('.js-add-to-cart').forEach((button) => {
+  button.addEventListener('click', () => {
+      //  console.log(button.dataset.productName);
+      //  const productName = button.dataset.productName;
+       const productId = button.dataset.productId;
+
+
+
+      /* 3.2 ALGORITHM (Steps on how to increment the "Quantity" on the cart) 
+        3.2.1. Check if the product is already in the "cart".
+        3.2.2. If it is in the "cart" , increase the quantity.
+        3.2.3. If it not in the "cart" we add it to the "cart".
+      */
+        let matchingItem;
+       // 3.2.1.
+      cart.forEach((item) => {
+        if(productId  === item.productId){
+           matchingItem = item;
+        }
+      });
+
+      // 3.2.2.
+      if(matchingItem) {
+        matchingItem.quantity += 1;
+      } else 
+      {
+        // 3.2.3.
+        cart.push (
+        {
+          // productName: productName
+          productId: productId,
+          quantity:  1
+        });
+      }
+
+      console.log(cart);
+  });
+
+
+  
+});
