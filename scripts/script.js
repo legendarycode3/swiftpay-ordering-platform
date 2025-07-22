@@ -184,10 +184,25 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
           quantity:  1
         });
       }
+       //console.log(cart);
 
-      console.log(cart);
+
+      /** 4. STEPS TO MAKE THE "CART" BUTTON (INTERACTIVE) ON THE TOP MOST CORNER FOR "amazon.html page"
+          * 1. CAlCULATE THE QUANTITY.
+           * 2. PUT THE QUANTITY ON THE PAGE.
+      */
+     let cartQuantity = 0;
+     cart.forEach((item) => {
+       cartQuantity = cartQuantity + item.quantity;
+     });
+     //  4.1 
+     document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+      //console.log(cartQuantity);
   });
 
 
   
 });
+
+
+
