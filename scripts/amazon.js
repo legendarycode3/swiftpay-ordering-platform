@@ -1,10 +1,13 @@
+
+// 5.1
+import {cart} from '../data/cart.js';
+
+
 /** MAIN IDEA OF JAVASCRIPT (NUMBERING THEM ALL FROM 1  TO  3) 
  *  1.    SAVE THE DATA.
  *  2.    GENERATE THE HTML USING JAVASCRIPT (AFTER “SAVING” ,WE USE THE DATA TO GENERATE OUR HTML) , INSTEAD OF WRITING THE HTML.
  * 3. `   MAKE IT INTERACTIVE  (WE MAKE THE WEBSITE INTERACTIVE).
 */
-
-
 
 
 
@@ -14,6 +17,9 @@
 
 
 // 2.3 INSTED OF USING THIS const products= [{}]; (array) -> We then used the data folder "product.js"
+
+
+
 
 // const products = [
 //     {
@@ -62,10 +68,6 @@
 //       priceCents:  2067
 //     }
 // ];
-
-
-
-
 
 
 
@@ -184,7 +186,7 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
           quantity:  1
         });
       }
-       //console.log(cart);
+       console.log(cart);
 
 
       /** 4. STEPS TO MAKE THE "CART" BUTTON (INTERACTIVE) ON THE TOP MOST CORNER FOR "amazon.html page"
@@ -197,7 +199,7 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
      });
      //  4.1 
      document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
-      //console.log(cartQuantity);
+      console.log(cartQuantity);
   });
 
 
