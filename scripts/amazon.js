@@ -2,6 +2,8 @@
 // 5.1
 import {cart} from '../data/cart.js';
 
+//5.4
+import {products} from '../data/products.js';
 
 /** MAIN IDEA OF JAVASCRIPT (NUMBERING THEM ALL FROM 1  TO  3) 
  *  1.    SAVE THE DATA.
