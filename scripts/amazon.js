@@ -1,9 +1,11 @@
 
 // 5.1
-import {cart} from '../data/cart.js';
+import {cart, addToCart} from '../data/cart.js';
 
 //5.4
 import {products} from '../data/products.js';
+
+
 
 /** MAIN IDEA OF JAVASCRIPT (NUMBERING THEM ALL FROM 1  TO  3) 
  *  1.    SAVE THE DATA.
@@ -149,7 +151,44 @@ document.querySelector('.js-products-grid').innerHTML = productHTML;
 
 
 
+// // 6.1 THE "FUNCTION" CREATED TO JUST CALL IT WHEN NEEDED
 
+// function addToCart(productId) {
+//     let matchingItem;
+//        // 3.2.1.
+//       cart.forEach((item) => {
+//         if(productId  === item.productId){
+//            matchingItem = item;
+//         }
+//       });
+
+//       // 3.2.2.
+//       if(matchingItem) {
+//         matchingItem.quantity += 1;
+//       } else 
+//       {
+//         // 3.2.3.
+//         cart.push (
+//         {
+//           // productName: productName
+//           productId: productId,
+//           quantity:  1
+//         });
+//       }
+//     console.log(cart);
+// }
+
+
+//6.2 
+function updateCartQuantity() {
+    let cartQuantity = 0;
+    cart.forEach((item) => {
+      cartQuantity = cartQuantity + item.quantity;
+    });
+    //  4.1 
+    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+    console.log(cartQuantity);
+}
 
 
 
@@ -160,52 +199,53 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
       //  const productName = button.dataset.productName;
        const productId = button.dataset.productId;
 
-
-
       /* 3.2 ALGORITHM (Steps on how to increment the "Quantity" on the cart) 
         3.2.1. Check if the product is already in the "cart".
         3.2.2. If it is in the "cart" , increase the quantity.
         3.2.3. If it not in the "cart" we add it to the "cart".
       */
-        let matchingItem;
-       // 3.2.1.
-      cart.forEach((item) => {
-        if(productId  === item.productId){
-           matchingItem = item;
-        }
-      });
 
-      // 3.2.2.
-      if(matchingItem) {
-        matchingItem.quantity += 1;
-      } else 
-      {
-        // 3.2.3.
-        cart.push (
-        {
-          // productName: productName
-          productId: productId,
-          quantity:  1
-        });
-      }
-       console.log(cart);
+
+        // CALLING "FUNCTION" RATHER , TO MAKE CODE MORE READABLE 
+        addToCart(productId);
+      //   let matchingItem;
+      //  // 3.2.1.
+      // cart.forEach((item) => {
+      //   if(productId  === item.productId){
+      //      matchingItem = item;
+      //   }
+      // });
+
+      // // 3.2.2.
+      // if(matchingItem) {
+      //   matchingItem.quantity += 1;
+      // } else 
+      // {
+      //   // 3.2.3.
+      //   cart.push (
+      //   {
+      //     // productName: productName
+      //     productId: productId,
+      //     quantity:  1
+      //   });
+      // }
+      updateCartQuantity();
+       //console.log(cart);
 
 
       /** 4. STEPS TO MAKE THE "CART" BUTTON (INTERACTIVE) ON THE TOP MOST CORNER FOR "amazon.html page"
           * 1. CAlCULATE THE QUANTITY.
            * 2. PUT THE QUANTITY ON THE PAGE.
       */
-     let cartQuantity = 0;
-     cart.forEach((item) => {
-       cartQuantity = cartQuantity + item.quantity;
-     });
-     //  4.1 
-     document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
-      console.log(cartQuantity);
+            // let cartQuantity = 0;
+            // cart.forEach((item) => {
+            //   cartQuantity = cartQuantity + item.quantity;
+            // });
+            // //  4.1 
+            // document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+      //console.log(cartQuantity);
   });
 
-
-  
 });
 
 
