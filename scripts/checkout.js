@@ -1,7 +1,9 @@
 //1.2 for checkout page
-import {cart, addToCart} from '../data/cart.js';
+import {cart} from '../data/cart.js';
 import {products} from '../data/products.js';
 
+// 1.2 formatCurrency for utils file , imported
+import {formatCurrency} from './utils/money.js';
 
 /** MAIN IDEA OF JAVASCRIPT (NUMBERING THEM ALL FROM 1  TO  3) FOR  CHECKOUT PAGE
  *  1.    SAVE THE DATA.
@@ -24,7 +26,7 @@ cart.forEach((cartItem) => {
         //2.2 creating a variable to save the result. This for checkout page 
         let matchingProduct;
 
-        //2.3 Checking if the "productID" for product.js is equal-to "productID" for checkout.js page
+        //2.3 Checking if the "product.id" for product.js is equal-to "productId" for checkout.js page
         products.forEach((product) => {
             if (product.id === productId){
                 matchingProduct = product;
@@ -32,6 +34,9 @@ cart.forEach((cartItem) => {
         });
 
         // console.log(matchingProduct);
+
+        // shared on utils js file instead of using this  for formating curreny 
+        // $${(matchingProduct.priceCents / 100).toFixed(2)}
 
         cartSummaryHTML += `
         <div class="cart-item-container">
@@ -48,7 +53,9 @@ cart.forEach((cartItem) => {
                     ${matchingProduct.name}
                 </div>
                 <div class="product-price">
-                    $${(matchingProduct.priceCents / 100).toFixed(2)}
+ 
+                    $${formatCurrency(matchingProduct.priceCents)}
+                    
                 </div>
                 <div class="product-quantity">
                     <span>
@@ -70,7 +77,7 @@ cart.forEach((cartItem) => {
                 <div class="delivery-option">
                     <input type="radio" checked
                     class="delivery-option-input"
-                    name="delivery-option-1">
+                    name="delivery-option-${matchingProduct.id}">
                     <div>
                     <div class="delivery-option-date">
                         Tuesday, June 21
@@ -83,7 +90,7 @@ cart.forEach((cartItem) => {
                 <div class="delivery-option">
                     <input type="radio"
                     class="delivery-option-input"
-                    name="delivery-option-1">
+                    name="delivery-option-${matchingProduct.id}">
                     <div>
                     <div class="delivery-option-date">
                         Wednesday, June 15
@@ -96,7 +103,7 @@ cart.forEach((cartItem) => {
                 <div class="delivery-option">
                     <input type="radio"
                     class="delivery-option-input"
-                    name="delivery-option-1">
+                    name="delivery-option-${matchingProduct.id}">
                     <div>
                     <div class="delivery-option-date">
                         Monday, June 13

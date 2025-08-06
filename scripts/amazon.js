@@ -5,6 +5,9 @@ import {cart, addToCart} from '../data/cart.js';
 //5.4
 import {products} from '../data/products.js';
 
+//1.3 for utils file , importing here on amazon.js
+import { formatCurrency} from './utils/money.js';
+
 
 
 /** MAIN IDEA OF JAVASCRIPT (NUMBERING THEM ALL FROM 1  TO  3) 
@@ -79,6 +82,8 @@ import {products} from '../data/products.js';
   let productHTML = '';
 
 
+  // $${(product.priceCents / 100).toFixed(2)}
+
 
   // 2.   GENERATE THE HTML USING JAVASCRIPT (after “saving” , we use the data to generate our html) , instead of writing the html.
 products.forEach((product) => {
@@ -104,7 +109,7 @@ products.forEach((product) => {
           </div>
 
           <div class="product-price">
-            $${(product.priceCents / 100).toFixed(2)}
+            $${formatCurrency(product.priceCents)}
           </div>
 
           <div class="product-quantity-container">
