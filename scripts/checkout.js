@@ -1,0 +1,119 @@
+//1.2 for checkout page
+import {cart, addToCart} from '../data/cart.js';
+import {products} from '../data/products.js';
+
+
+/** MAIN IDEA OF JAVASCRIPT (NUMBERING THEM ALL FROM 1  TO  3) FOR  CHECKOUT PAGE
+ *  1.    SAVE THE DATA.
+ *  2.    GENERATE THE HTML USING JAVASCRIPT (AFTER “SAVING” ,WE USE THE DATA TO GENERATE OUR HTML) , INSTEAD OF WRITING THE HTML.
+ * 3. `   MAKE IT INTERACTIVE  (WE MAKE THE WEBSITE INTERACTIVE).
+*/
+
+
+
+//2.4 combinnning all html
+let cartSummaryHTML = '';
+
+
+
+//2. For Checkout Page.  GENERATE THE HTML USING JAVASCRIPT (after “saving” , we use the data to generate our html) , instead of writing the html.
+cart.forEach((cartItem) => {
+        //2.1 This below will be used tosearch for the full product.
+        const productId = cartItem.productId;
+        
+        //2.2 creating a variable to save the result. This for checkout page 
+        let matchingProduct;
+
+        //2.3 Checking if the "productID" for product.js is equal-to "productID" for checkout.js page
+        products.forEach((product) => {
+            if (product.id === productId){
+                matchingProduct = product;
+            }
+        });
+
+        // console.log(matchingProduct);
+
+        cartSummaryHTML += `
+        <div class="cart-item-container">
+            <div class="delivery-date">
+                Delivery date: Tuesday, June 21
+            </div>
+
+            <div class="cart-item-details-grid">
+                <img class="product-image"
+                src="${matchingProduct.image}">
+
+                <div class="cart-item-details">
+                <div class="product-name">
+                    ${matchingProduct.name}
+                </div>
+                <div class="product-price">
+                    $${(matchingProduct.priceCents / 100).toFixed(2)}
+                </div>
+                <div class="product-quantity">
+                    <span>
+                    Quantity: <span class="quantity-label"> ${cartItem.quantity} </span>
+                    </span>
+                    <span class="update-quantity-link link-primary">
+                    Update
+                    </span>
+                    <span class="delete-quantity-link link-primary">
+                    Delete
+                    </span>
+                </div>
+                </div>
+
+                <div class="delivery-options">
+                <div class="delivery-options-title">
+                    Choose a delivery option:
+                </div>
+                <div class="delivery-option">
+                    <input type="radio" checked
+                    class="delivery-option-input"
+                    name="delivery-option-1">
+                    <div>
+                    <div class="delivery-option-date">
+                        Tuesday, June 21
+                    </div>
+                    <div class="delivery-option-price">
+                        FREE Shipping
+                    </div>
+                    </div>
+                </div>
+                <div class="delivery-option">
+                    <input type="radio"
+                    class="delivery-option-input"
+                    name="delivery-option-1">
+                    <div>
+                    <div class="delivery-option-date">
+                        Wednesday, June 15
+                    </div>
+                    <div class="delivery-option-price">
+                        $4.99 - Shipping
+                    </div>
+                    </div>
+                </div>
+                <div class="delivery-option">
+                    <input type="radio"
+                    class="delivery-option-input"
+                    name="delivery-option-1">
+                    <div>
+                    <div class="delivery-option-date">
+                        Monday, June 13
+                    </div>
+                    <div class="delivery-option-price">
+                        $9.99 - Shipping
+                    </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        `;
+    });
+
+    //3.  for "checkout page"  MAKING IT INTERATIVE (WE MAKE THE WEBSITE INTERACTIVE):-  PUT IT ON THE WEB PAGE (TAKE THE HTML , PUT IT ON THE WEB PAGE) , and we will do that using the “DOM”
+    document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
+
+
+    //console.log(cartSummaryHTML);

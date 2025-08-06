@@ -145,7 +145,7 @@ products.forEach((product) => {
 // product.priceCents * 100 - to display this in dollar , use * 100  (just to change/convert  the cent into dollar)
 
 
-//2.2. MAKING IT INTERATIVE (WE MAKE THE WEBSITE INTERACTIVE):-  PUT IT ON THE WEB PAGE (TAKE THE HTML , PUT IT ON THE WEB PAGE) , and we will do that using the “DOM”
+//3. MAKING IT INTERATIVE (WE MAKE THE WEBSITE INTERACTIVE):-  PUT IT ON THE WEB PAGE (TAKE THE HTML , PUT IT ON THE WEB PAGE) , and we will do that using the “DOM”
 document.querySelector('.js-products-grid').innerHTML = productHTML;
 
 
@@ -182,8 +182,8 @@ document.querySelector('.js-products-grid').innerHTML = productHTML;
 //6.2 
 function updateCartQuantity() {
     let cartQuantity = 0;
-    cart.forEach((item) => {
-      cartQuantity = cartQuantity + item.quantity;
+    cart.forEach((cartItem) => {
+      cartQuantity += cartItem.quantity;
     });
     //  4.1 
     document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
@@ -208,6 +208,7 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
 
         // CALLING "FUNCTION" RATHER , TO MAKE CODE MORE READABLE 
         addToCart(productId);
+        updateCartQuantity();
       //   let matchingItem;
       //  // 3.2.1.
       // cart.forEach((item) => {
@@ -229,7 +230,7 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
       //     quantity:  1
       //   });
       // }
-      updateCartQuantity();
+      
        //console.log(cart);
 
 
