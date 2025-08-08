@@ -5,7 +5,7 @@
 
 // 1.1  For checkout page
 /** SAVING THE DATA's INSIDE OUR JAVASCRIPT  (for checkout.html &  checkout.js)  . it is what we call...  Below is "an array of objects  above*/
-export const cart = [{
+export let cart = [{
   productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
   quantity: 2,
 }, {
@@ -49,4 +49,33 @@ export function addToCart(productId) {
       }
     console.log(cart);
 }
+
+
+
+// 3.2 for checkout page (A function for removing the product in the cart)
+/** 3.2.1 Algorithm steps
+ * 1. Create a new array
+ * 2. Loop through the cart
+ * 3. Add each product to the new array except for this "productId".
+ * 
+ */
+
+export function removeFromCart(productId) {
+  // 3.2.1
+  const newCart = [];
+
+  // 3.2.2
+  cart.forEach((cartItem) => {
+  
+    //3.2.3
+    if(cartItem.productId !== productId) {
+      // The result of this , is goona contain all the "cartItem" that dont match the productID. 
+      // It will show us the remaining product
+      newCart.push(cartItem);
+    }
+  });
+
+  // taking our newCart and replace it with the cart up 
+  cart = newCart;
+} 
 

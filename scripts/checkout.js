@@ -1,5 +1,5 @@
 //1.2 for checkout page
-import {cart} from '../data/cart.js';
+import {cart, removeFromCart} from '../data/cart.js';
 import {products} from '../data/products.js';
 
 // 1.2 formatCurrency for utils file , imported
@@ -64,7 +64,7 @@ cart.forEach((cartItem) => {
                     <span class="update-quantity-link link-primary">
                     Update
                     </span>
-                    <span class="delete-quantity-link link-primary">
+                    <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
                     Delete
                     </span>
                 </div>
@@ -124,3 +124,29 @@ cart.forEach((cartItem) => {
 
 
     //console.log(cartSummaryHTML);
+
+    //3.1 for checkout page
+    document.querySelectorAll('.js-delete-link')
+    .forEach((link) => {
+        // forEach of the link we gonna add an EvenetListener
+        link.addEventListener('click', () => {
+            // console.log('deletes');
+
+            /* 3.2 Algorithm Steps For The 'DELETE' Buttons (steps)
+                1. Remove the product from the cart .
+                2. Update the HTML
+            */
+
+           //geting it the data attribute, to access it.
+           const productId = link.dataset.productId;
+           
+           //console.log(productId);
+           removeFromCart(productId);
+           console.log(cart);
+        });
+    });
+    
+
+
+    
+    
