@@ -39,7 +39,8 @@ cart.forEach((cartItem) => {
         // $${(matchingProduct.priceCents / 100).toFixed(2)}
 
         cartSummaryHTML += `
-        <div class="cart-item-container">
+        <div class="cart-item-container 
+            js-cart-item-container-${matchingProduct.id}">
             <div class="delivery-date">
                 Delivery date: Tuesday, June 21
             </div>
@@ -139,14 +140,28 @@ cart.forEach((cartItem) => {
 
            //geting it the data attribute, to access it.
            const productId = link.dataset.productId;
-           
+
            //console.log(productId);
            removeFromCart(productId);
-           console.log(cart);
+           
+            /* 3.3 How to delete the element from the page (STEPS) 
+            1.) Use the DOM to get the element to remove
+            2.) Use .remove() method
+            */
+            // 3.3.1  for checkout page 
+            const container = document.querySelector(
+                `.js-cart-item-container-${productId}`
+            );
+             console.log(container);
+            // to remove it from the page
+            container.remove();
+
         });
     });
     
 
+
+   
 
     
     
