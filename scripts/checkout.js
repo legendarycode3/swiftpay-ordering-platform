@@ -158,6 +158,8 @@ cart.forEach((cartItem) => {
 
         });
     });
+
+        // ADDING LOCAL STORAGE TO OUR CART (checkout.js) INSTEAD OF VARIABLE SAVING (which will not be saved even after refreshed the deleted cart)
     
 
 

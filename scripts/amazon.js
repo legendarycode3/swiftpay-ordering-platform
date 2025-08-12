@@ -210,7 +210,7 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
         3.2.3. If it not in the "cart" we add it to the "cart".
       */
 
-
+ 
         // CALLING "FUNCTION" RATHER , TO MAKE CODE MORE READABLE 
         addToCart(productId);
         updateCartQuantity();
