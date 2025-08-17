@@ -38,7 +38,7 @@ if(!cart) {
 
 
 // 7. Saving the checkout.js file(added to the carts) locally instead of just using ordinary json variable asigning.  We will use this function , so that when ever we "update the cart" we will save it to the Local Storage.
-function saveToStorage() {
+export function saveToStorage() {
   localStorage.setItem('cart', JSON.stringify(cart));
 }
 
@@ -74,7 +74,19 @@ export function addToCart(productId) {
      
       console.log(cart);
       // 7.1
-      saveToStorage();
+      saveToStorage();      
+}
+
+
+
+export function calculateCartQuantity() {
+    let cartQuantity = 0;
+    cart.forEach((cartItem) => {
+      cartQuantity += cartItem.quantity;
+    });
+    //  4.1 
+    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+    console.log(cartQuantity);
 }
 
 

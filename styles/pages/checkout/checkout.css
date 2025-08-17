@@ -42,6 +42,21 @@
   }
 }
 
+
+.quantity-input {
+  width: 30px;
+  
+}
+
+
+
+.update-controls {
+  display: none;
+}
+
+
+
+
 .cart-item-container,
 .payment-summary {
   border: 1px solid rgb(222, 222, 222);

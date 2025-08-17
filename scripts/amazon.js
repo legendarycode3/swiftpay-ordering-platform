@@ -1,6 +1,6 @@
 
 // 5.1
-import {cart, addToCart} from '../data/cart.js';
+import {cart, addToCart, calculateCartQuantity} from '../data/cart.js';
 
 //5.4
 import {products} from '../data/products.js';
@@ -184,7 +184,7 @@ document.querySelector('.js-products-grid').innerHTML = productHTML;
 // }
 
 
-//6.2 
+6.2 
 function updateCartQuantity() {
     let cartQuantity = 0;
     cart.forEach((cartItem) => {
@@ -194,6 +194,11 @@ function updateCartQuantity() {
     document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
     console.log(cartQuantity);
 }
+
+
+// 7.2 Created a function that is called calculateCartQuantity() in cart.js ,  that is reused in both amazon.js and checkout.js
+// calculateCartQuantity();
+
 
 
 
@@ -213,7 +218,10 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
  
         // CALLING "FUNCTION" RATHER , TO MAKE CODE MORE READABLE 
         addToCart(productId);
+        
         updateCartQuantity();
+
+        //calculateCartQuantity();
       //   let matchingItem;
       //  // 3.2.1.
       // cart.forEach((item) => {
