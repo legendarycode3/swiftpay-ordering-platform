@@ -1,9 +1,18 @@
 //1.2 for checkout page
 import {cart, removeFromCart, calculateCartQuantity, addToCart, saveToStorage} from '../data/cart.js';
+
 import {products} from '../data/products.js';
 
 // 1.2 formatCurrency for utils file , imported
 import {formatCurrency} from './utils/money.js';
+
+import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
+
+import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
+
+
+import {deliveryOptions} from '../data/deliveryOptions.js';
+
 
 /** MAIN IDEA OF JAVASCRIPT (NUMBERING THEM ALL FROM 1  TO  3) FOR  CHECKOUT PAGE
  *  1.    SAVE THE DATA.
@@ -11,6 +20,8 @@ import {formatCurrency} from './utils/money.js';
  * 3. `   MAKE IT INTERACTIVE  (WE MAKE THE WEBSITE INTERACTIVE).
 */
 
+
+   
 
 
 //2.4 combinnning all html
@@ -38,11 +49,32 @@ cart.forEach((cartItem) => {
         // shared on utils js file instead of using this  for formating curreny 
         // $${(matchingProduct.priceCents / 100).toFixed(2)}
 
+
+        
+        const deliveryOptionId = cartItem.deliveryOptionId;
+         //2.8 Same as we did for ProductId
+         let deliveryOption;
+
+        deliveryOptions.forEach((option) => {
+            if(option.id === deliveryOptionId){
+                deliveryOption = option;
+            }
+         })
+
+        const today = dayjs();
+        const deliveryDate = today.add(
+            deliveryOption.deliveryDays, 
+            'days'
+        );
+        const dateString = deliveryDate.format(
+            'dddd, MMMM, D'
+        );
+
         cartSummaryHTML += `
         <div class="cart-item-container 
             js-cart-item-container-${matchingProduct.id}">
             <div class="delivery-date">
-                Delivery date: Tuesday, June 21
+                Delivery date: ${dateString}
             </div>
 
             <div class="cart-item-details-grid">
@@ -50,82 +82,45 @@ cart.forEach((cartItem) => {
                 src="${matchingProduct.image}">
 
                 <div class="cart-item-details">
-                <div class="product-name">
-                    ${matchingProduct.name}
-                </div>
-                <div class="product-price">
- 
-                    $${formatCurrency(matchingProduct.priceCents)}
-                    
-                </div>
-                <div class="product-quantity">
-        
-                    <span>
-                    Quantity: <span class="quantity-label1 current-quantity"> ${cartItem.quantity} </span>
-                    </span>
-                    <span class="update-quantity-link link-primary quantity-label2 js-update-link" data-product-id="${matchingProduct.id}">
-                        Update 
-                    </span>
-
-                    <div class="update-controls">
-                        <input type="number" class="quantity-input input-quantity-link js-quantity-input" min="1" value="1">
-                        <span class="save-quantity-link link-primary js-save-link"> Save  </span>
+                    <div class="product-name">
+                        ${matchingProduct.name}
                     </div>
-                    
-                    <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
-                        Delete
-                    </span>
-                </div>
+                    <div class="product-price">
+    
+                        $${formatCurrency(matchingProduct.priceCents)}
+                        
+                    </div>
+                    <div class="product-quantity">
+            
+                        <span>
+                        Quantity: <span class="quantity-label1 current-quantity"> ${cartItem.quantity} </span>
+                        </span>
+                        <span class="update-quantity-link link-primary quantity-label2 js-update-link" data-product-id="${matchingProduct.id}">
+                            Update 
+                        </span>
+
+                        <div class="update-controls">
+                            <input type="number" class="quantity-input input-quantity-link js-quantity-input" min="1" value="1">
+                            <span class="save-quantity-link link-primary js-save-link"> Save  </span>
+                        </div>
+                        
+                        <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
+                            Delete
+                        </span>
+                    </div>
                 </div>
 
                 <div class="delivery-options">
                 <div class="delivery-options-title">
                     Choose a delivery option:
                 </div>
-                <div class="delivery-option">
-                    <input type="radio" checked
-                    class="delivery-option-input"
-                    name="delivery-option-${matchingProduct.id}">
-                    <div>
-                    <div class="delivery-option-date">
-                        Tuesday, June 21
-                    </div>
-                    <div class="delivery-option-price">
-                        FREE Shipping
-                    </div>
-                    </div>
-                </div>
-                <div class="delivery-option">
-                    <input type="radio"
-                    class="delivery-option-input"
-                    name="delivery-option-${matchingProduct.id}">
-                    <div>
-                    <div class="delivery-option-date">
-                        Wednesday, June 15
-                    </div>
-                    <div class="delivery-option-price">
-                        $4.99 - Shipping
-                    </div>
-                    </div>
-                </div>
-                <div class="delivery-option">
-                    <input type="radio"
-                    class="delivery-option-input"
-                    name="delivery-option-${matchingProduct.id}">
-                    <div>
-                    <div class="delivery-option-date">
-                        Monday, June 13
-                    </div>
-                    <div class="delivery-option-price">
-                        $9.99 - Shipping
-                    </div>
-                    </div>
-                </div>
+               
+                    ${deliveyOptionsHTML(matchingProduct, cartItem)}
                 </div>
             </div>
         </div>
         `;
-    });
+});
 
     //3.  for "checkout page"  MAKING IT INTERATIVE (WE MAKE THE WEBSITE INTERACTIVE):-  PUT IT ON THE WEB PAGE (TAKE THE HTML , PUT IT ON THE WEB PAGE) , and we will do that using the “DOM”
     document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
@@ -251,9 +246,11 @@ document.querySelectorAll('.js-update-link')
                 alert('Please enter a valid quantity (a positive number).');
                 return;
             }
-
-             
-            
+            if (newQuantity > 1) {
+                alert('Please enter a number 1');
+                return;
+            }
+  
              
             // Hide edit fields and show display fields
             updateControl.style.display = 'none';
@@ -264,11 +261,12 @@ document.querySelectorAll('.js-update-link')
             addToCart(productId);
             updateCartQuantity();
 
-        
-            newQuantity =  document.querySelector('.current-quantity').innerHTML = `${cartQuantity}`;
-
-       
-
+          
+            //document.querySelector('.current-quantity').innerHTML = `${newQuantity}`;
+            document.querySelector('.current-quantity').innerHTML = `${cartQuantity}`;
+            //newQuantity =  document.querySelector('.current-quantity').innerHTML = `${cartQuantity}`;
+          
+            
             // In a real application, you would send this new quantity to your backend
             // For example, using fetch() or XMLHttpRequest
             console.log(`Updated quantity for product to: ${newQuantity}`);
@@ -277,7 +275,73 @@ document.querySelectorAll('.js-update-link')
          saveToStorage();   
     });
         
-
-
     });
 });
+
+
+
+
+
+ // For External Link we used on the <Script> </Script>
+hello();
+
+// console.log(dayjs());
+
+/* 4. ALGORITHM (STEPS)TO GET THE DATES FOR THE "checkout.js"   FOR  checkout.js page
+     1. Get todays  date.
+     2. Do calculations(Add 7 days, ...)
+     3. Display the date in easy-to-read format. 
+*/
+// INSTEAD OF THESE  STEPS (long steps , we will rather use a shorter way wih similar to go) , WE GONNA USE AN EXTERNAL LIBRARY CALLED "DayJS"
+
+
+// 4.1  takes 2 parameters: 1st, "is the number of time that we want to add", 2nd "is the length of time that we want to add"
+const today = dayjs();
+
+//4.2 Do calculation 
+const deliveryDate = today.add(7, 'days');
+
+let realTime = deliveryDate.format('dddd, MMMM, D');
+console.log(realTime);
+
+
+
+function deliveyOptionsHTML(matchingProduct, cartItem) {
+    let deliveryHTML = '';
+
+    deliveryOptions.forEach((deliveryOption) => {
+        const today = dayjs();
+
+        const deliveryDate = today.add(
+            deliveryOption.deliveryDays, 
+            'days'
+        );
+
+        const dateString = deliveryDate.format(
+            'dddd, MMMM, D'
+        );
+
+        const priceDeliveryString =  deliveryOption.priceCents === 0 ? 'FREE' :  `$${ formatCurrency(deliveryOption.priceCents)} -`;
+
+        const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
+
+       deliveryHTML += ` 
+            <div class="delivery-option">
+                <input type="radio"
+                ${isChecked ? 'checked' : ''}
+                class="delivery-option-input"
+                name="delivery-option-${matchingProduct.id}">
+                <div>
+                    <div class="delivery-option-date">
+                       ${dateString}
+                    </div>
+                    <div class="delivery-option-price">
+                        ${priceDeliveryString} Shipping
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+
+    return deliveryHTML;
+}
