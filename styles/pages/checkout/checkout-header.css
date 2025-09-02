@@ -26,14 +26,19 @@
   width: 150px;
 }
 
-.amazon-logo {
-  width: 100px;
+
+
+.swiftcart-logo {
+  width: 70%;
+  /* height: 50px; */
   margin-top: 12px;
 }
 
-.amazon-mobile-logo {
+.swiftcart-mobile-logo {
   display: none;
 }
+
+
 
 /* @media is used to create responsive design (making the
    website look good on any screen size). This @media
@@ -44,11 +49,11 @@
     width: auto;
   }
 
-  .amazon-logo {
+  .swiftcart-logo {
     display: none;
   }
 
-  .amazon-mobile-logo {
+  .swiftcart-mobile-logo {
     display: inline-block;
     height: 35px;
     margin-top: 5px;
