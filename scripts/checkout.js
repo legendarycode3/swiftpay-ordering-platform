@@ -1,5 +1,5 @@
 //1.2 for checkout page
-import {cart, removeFromCart, calculateCartQuantity, addToCart, saveToStorage} from '../data/cart.js';
+import {cart, removeFromCart, calculateCartQuantity, addToCart, saveToStorage, updateDeliveryOption} from '../data/cart.js';
 
 import {products} from '../data/products.js';
 
@@ -111,9 +111,9 @@ cart.forEach((cartItem) => {
                 </div>
 
                 <div class="delivery-options">
-                <div class="delivery-options-title">
-                    Choose a delivery option:
-                </div>
+                    <div class="delivery-options-title">
+                        Choose a delivery option:
+                    </div>
                
                     ${deliveyOptionsHTML(matchingProduct, cartItem)}
                 </div>
@@ -326,7 +326,7 @@ function deliveyOptionsHTML(matchingProduct, cartItem) {
         const isChecked = deliveryOption.id === cartItem.deliveryOptionId;
 
        deliveryHTML += ` 
-            <div class="delivery-option">
+            <div class="delivery-option js-delivery-option" data-product-id="${matchingProduct.id}" data-delivery-option-id="${deliveryOption.id}">
                 <input type="radio"
                 ${isChecked ? 'checked' : ''}
                 class="delivery-option-input"
@@ -345,3 +345,17 @@ function deliveyOptionsHTML(matchingProduct, cartItem) {
 
     return deliveryHTML;
 }
+
+
+
+
+document.querySelectorAll('.js-delivery-option')
+    .forEach((deliveryElement) => {
+        deliveryElement.addEventListener('click', () => {
+        
+        const productId = deliveryElement.dataset.productId;
+        const deliveryOptionId  = deliveryElement.dataset.deliveryOptionId;
+        
+        updateDeliveryOption(productId, deliveryOptionId);
+    })
+});
