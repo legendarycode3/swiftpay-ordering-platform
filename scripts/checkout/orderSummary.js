@@ -1,7 +1,7 @@
 //1.2 for checkout page
 import {cart, removeFromCart, calculateCartQuantity, addToCart, saveToStorage, updateDeliveryOption} from '../../data/cart.js';
 
-import {products} from '../../data/products.js';
+import {products, getProduct} from '../../data/products.js';
 
 // 1.2 formatCurrency for utils file , imported
 import {formatCurrency} from '../utils/money.js';
@@ -11,7 +11,7 @@ import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 
 
-import {deliveryOptions} from '../../data/deliveryOptions.js';
+import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js';
 
 
 /** MAIN IDEA OF JAVASCRIPT (NUMBERING THEM ALL FROM 1  TO  3) FOR  CHECKOUT PAGE
@@ -37,14 +37,16 @@ export function renderOrderSummary() {
             const productId = cartItem.productId;
             
             //2.2 creating a variable to save the result. This for checkout page 
-            let matchingProduct;
+            // let matchingProduct;
+            // SAVE IT AS (const) SINCE WE ARE NOT CHANGING ANY VALUE
+            const matchingProduct = getProduct(productId);
 
-            //2.3 Checking if the "product.id" for product.js is equal-to "productId" for checkout.js page
-            products.forEach((product) => {
-                if (product.id === productId){
-                    matchingProduct = product;
-                }
-            });
+            //2.3 CHECKING IF THE "product.id" FOR "product.js" IS EQUAL-TO "product.js" PAGE
+                // products.forEach((product) => {
+                //     if (product.id === productId){
+                //         matchingProduct = product;
+                //     }
+                // });
 
             // console.log(matchingProduct);
 
@@ -54,14 +56,16 @@ export function renderOrderSummary() {
 
             
             const deliveryOptionId = cartItem.deliveryOptionId;
-            //2.8 Same as we did for ProductId
-            let deliveryOption;
+                //2.8 Same as we did for ProductId
+            // let deliveryOption;
+            
+            let deliveryOption = getDeliveryOption(deliveryOptionId);
 
-            deliveryOptions.forEach((option) => {
-                if(option.id === deliveryOptionId){
-                    deliveryOption = option;
-                }
-            })
+            // deliveryOptions.forEach((option) => {
+            //     if(option.id === deliveryOptionId){
+            //         deliveryOption = option;
+            //     }
+            // })
 
             const today = dayjs();
             const deliveryDate = today.add(
@@ -368,4 +372,4 @@ export function renderOrderSummary() {
 }
 
 
-// renderOrderSummary();
+// renderOrderSummary(); 
