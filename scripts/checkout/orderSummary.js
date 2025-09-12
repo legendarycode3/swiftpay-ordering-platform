@@ -13,6 +13,9 @@ import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 
 import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js';
 
+import {paymentOrderSummary} from '../checkout/paymentSummary.js';
+
+
 
 /** MAIN IDEA OF JAVASCRIPT (NUMBERING THEM ALL FROM 1  TO  3) FOR  CHECKOUT PAGE
  *  1.    SAVE THE DATA.
@@ -58,7 +61,7 @@ export function renderOrderSummary() {
             const deliveryOptionId = cartItem.deliveryOptionId;
                 //2.8 Same as we did for ProductId
             // let deliveryOption;
-            
+
             let deliveryOption = getDeliveryOption(deliveryOptionId);
 
             // deliveryOptions.forEach((option) => {
@@ -171,6 +174,9 @@ export function renderOrderSummary() {
                 console.log(container);
                 // to remove it from the page
                 container.remove();
+
+                
+                paymentOrderSummary();
 
             });
         });

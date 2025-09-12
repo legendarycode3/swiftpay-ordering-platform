@@ -107,7 +107,7 @@ export function paymentOrderSummary() {
          </div>
       </div>
 
-      <button class="place-order-button button-primary">ss
+      <button class="place-order-button button-primary">
          Place your order
       </button>
    `;
