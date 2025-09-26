@@ -11,7 +11,7 @@ import {hello} from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 
 
-import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js';
+import {deliveryOptions, getDeliveryOption, calculateDeliveryDate} from '../../data/deliveryOptions.js';
 
 import {paymentOrderSummary} from '../checkout/paymentSummary.js';
 
@@ -70,15 +70,18 @@ export function renderOrderSummary() {
             //     }
             // })
 
-            const today = dayjs();
-            const deliveryDate = today.add(
-                deliveryOption.deliveryDays, 
-                'days'
-            );
-            const dateString = deliveryDate.format(
-                'dddd, MMMM, D'
-            );
 
+            // const today = dayjs();
+            // const deliveryDate = today.add(
+            //     deliveryOption.deliveryDays, 
+            //     'days'
+            // );
+            // const dateString = deliveryDate.format(
+            //     'dddd, MMMM, D'
+            // );
+            const dateString = calculateDeliveryDate(deliveryOption); 
+
+            
             cartSummaryHTML += `
             <div class="cart-item-container 
                 js-cart-item-container-${matchingProduct.id}">
@@ -153,15 +156,15 @@ export function renderOrderSummary() {
                     2. Update the HTML
                 */
 
-            //geting it the data attribute, to access it.
-            const productId = link.dataset.productId;
+                //geting it the data attribute, to access it.
+                const productId = link.dataset.productId;
 
-            //console.log(productId);
+                //console.log(productId);
 
-            removeFromCart(productId);
-            
-            updateCartQuantity();
-            //calculateCartQuantity();
+                removeFromCart(productId);
+                
+                updateCartQuantity();
+                //calculateCartQuantity();
 
                 /* 3.3 How to delete the element from the page (STEPS) 
                 1.) Use the DOM to get the element to remove
@@ -175,6 +178,8 @@ export function renderOrderSummary() {
                 // to remove it from the page
                 container.remove();
 
+                
+                renderOrderSummary();
                 
                 paymentOrderSummary();
 
@@ -228,12 +233,12 @@ export function renderOrderSummary() {
             // Set the input field's value to the current quantity
             quantityInput.value = currentQuantity.textContent;
         
-
+            // paymentOrderSummary();
 
 
 
             // Get all 'save' buttons
-        const saveButtons = document.querySelectorAll('.js-save-link');
+            const saveButtons = document.querySelectorAll('.js-save-link');
 
         saveButtons.forEach(button => {
             button.addEventListener('click', (event) => {
@@ -273,6 +278,7 @@ export function renderOrderSummary() {
                 addToCart(productId);
                 updateCartQuantity();
 
+                
             
                 //document.querySelector('.current-quantity').innerHTML = `${newQuantity}`;
                 document.querySelector('.current-quantity').innerHTML = `${cartQuantity}`;
@@ -282,6 +288,8 @@ export function renderOrderSummary() {
                 // In a real application, you would send this new quantity to your backend
                 // For example, using fetch() or XMLHttpRequest
                 console.log(`Updated quantity for product to: ${newQuantity}`);
+
+                // paymentOrderSummary();
             });
 
             saveToStorage();   
@@ -322,16 +330,18 @@ export function renderOrderSummary() {
         let deliveryHTML = '';
 
         deliveryOptions.forEach((deliveryOption) => {
-            const today = dayjs();
+            // const today = dayjs();
 
-            const deliveryDate = today.add(
-                deliveryOption.deliveryDays, 
-                'days'
-            );
+            // const deliveryDate = today.add(
+            //     deliveryOption.deliveryDays, 
+            //     'days'
+            // );
 
-            const dateString = deliveryDate.format(
-                'dddd, MMMM, D'
-            );
+            // const dateString = deliveryDate.format(
+            //     'dddd, MMMM, D'
+            // );
+            const dateString = calculateDeliveryDate(deliveryOption); 
+
 
             const priceDeliveryString =  deliveryOption.priceCents === 0 ? 'FREE' :  `$${ formatCurrency(deliveryOption.priceCents)} -`;
 
@@ -372,6 +382,8 @@ export function renderOrderSummary() {
 
 
             renderOrderSummary();
+
+            paymentOrderSummary() 
         })
     });
 

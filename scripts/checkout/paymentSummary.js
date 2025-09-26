@@ -73,7 +73,7 @@ export function paymentOrderSummary() {
       </div>
 
       <div class="payment-summary-row">
-         <div>Items (3):</div>
+         <div class="js-quantity"> Items (3):</div>
          <div class="payment-summary-money">
             $${formatCurrency(productPriceCents)}
          </div>
@@ -115,4 +115,17 @@ export function paymentOrderSummary() {
 
    //3.
    document.querySelector('.js-payment-summary').innerHTML = paymentSummaryHTML;
+
+
+   function  updateQuantity() {
+      let cartQuantity = 0;
+      cart.forEach((cartItem) => {
+      cartQuantity += cartItem.quantity;
+      });
+      //  4.1 
+      document.querySelector('.js-quantity').innerHTML = `items (${cartQuantity}):`;
+   }
+
+
+      updateQuantity();
 }
