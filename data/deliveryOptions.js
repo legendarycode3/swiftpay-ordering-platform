@@ -47,15 +47,15 @@ export function calculateDeliveryDate(deliveryOption) {
         'days'
     );
 
-    let remainingDays = deliveryOption.deliveryDays;
+    let daysTOBeAdded = deliveryOption.deliveryDays;
 
     deliveryDate = dayjs();
 
-    while (remainingDays > 0) {
+    while (daysTOBeAdded > 0) {
          deliveryDate = deliveryDate.add(1, 'day');
 
         if (!isWeekend(deliveryDate)) {
-         remainingDays--;
+         daysTOBeAdded--;
         
         }
     }
