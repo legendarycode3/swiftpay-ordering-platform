@@ -683,8 +683,8 @@ export function getProduct(productId) {
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-    image: "images/products/athletic-cotton-socks-6-pairs.jpg",
-    name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
+    image: "images/products/White and Orange Athletic Cotton Socks - 2 Pairs.webp",
+    name: "White and Orange Athletic Cotton Socks - 2 Pairs",
     rating: {
       stars: 4.5,
       count: 87
@@ -698,8 +698,8 @@ export const products = [
   },
   {
     id: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
-    image: "images/products/intermediate-composite-basketball.jpg",
-    name: "Intermediate Size Basketball",
+    image: "images/products/advance-size-basketball.png",
+    name: "Advanced Size Basketball",
     rating: {
       stars: 4,
       count: 127
@@ -712,8 +712,8 @@ export const products = [
   },
   {
     id: "83d4ca15-0f35-48f5-b7a3-1ea210004f2e",
-    image: "images/products/adults-plain-cotton-tshirt-2-pack-teal.jpg",
-    name: "Adults Plain Cotton T-Shirt - 2 Pack",
+    image: "images/products/Men-Plain-T-Shirt-1Pack.jpg",
+    name: "Adults Plain Cotton T-Shirt - 1 Pack",
     rating: {
       stars: 4.5,
       count: 56
@@ -729,8 +729,8 @@ export const products = [
   },
   {
     id: "54e0eccd-8f36-462b-b68a-8182611d9add",
-    image: "images/products/black-2-slot-toaster.jpg",
-    name: "2 Slot Toaster - Black",
+    image: "images/products/Bread-Toaster-Grey.png",
+    name: "2 Slot Toaster - Grey",
     rating: {
       stars: 5,
       count: 2197
@@ -744,8 +744,8 @@ export const products = [
   },
   {
     id: "3ebe75dc-64d2-4137-8860-1f5a963e534b",
-    image: "images/products/6-piece-white-dinner-plate-set.jpg",
-    name: "6 Piece White Dinner Plate Set",
+    image: "images/products/5-Dinner-Plates-Set.png",
+    name: "6 Piece Colored Dinner Plate Set",
     rating: {
       stars: 4,
       count: 37
